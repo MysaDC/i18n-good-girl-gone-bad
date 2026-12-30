@@ -1,0 +1,59 @@
+<Canvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="1280" Height="720">
+    <Canvas.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+            <Setter Property="Foreground" Value="#FFF5FB"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="Width" Value="1280"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="Title">
+            <Setter Property="FontFamily" Value="STHupo"/>
+            <Setter Property="FontSize" Value="140"/>
+        </Style>
+        <SolidColorBrush x:Key="Pink" Color="#FFB5DE"/>
+        <SolidColorBrush x:Key="Rose" Color="#FF4C9F"/>
+    </Canvas.Resources>
+    <Canvas.Background>
+        <RadialGradientBrush Center="0.5,0.33" GradientOrigin="0.5,0.33" RadiusX="0.62" RadiusY="0.76">
+            <GradientStop Color="#492436" Offset="0"/>
+            <GradientStop Color="#211620" Offset="0.54"/>
+            <GradientStop Color="#0D0B10" Offset="1"/>
+        </RadialGradientBrush>
+    </Canvas.Background>
+    <Canvas>
+        <Canvas.RenderTransform>
+            <TransformGroup>
+                <SkewTransform CenterX="640" CenterY="260" AngleX="-6"/>
+                <RotateTransform CenterX="640" CenterY="260" Angle="-4"/>
+            </TransformGroup>
+        </Canvas.RenderTransform>
+        <TextBlock Canvas.Top="128" FontFamily="Arial Black" FontSize="29" Foreground="{StaticResource Pink}"
+                   Text="GOOD GIRL GONE BAD"/>
+        <Ellipse Canvas.Left="233" Canvas.Top="139" Width="108" Height="29" Stroke="#FFE5A7" StrokeThickness="7">
+            <Ellipse.RenderTransform>
+                <RotateTransform CenterX="54" CenterY="14" Angle="-13"/>
+            </Ellipse.RenderTransform>
+        </Ellipse>
+        <Path Fill="#FFF2D0" Data="M219,111 Q221,129 234,131 Q221,133 219,151 Q217,133 204,131 Q217,129 219,111Z
+                                     M357,134 Q359,144 366,145 Q359,146 357,156 Q355,146 348,145 Q355,144 357,134Z"/>
+        <Path Stroke="{StaticResource Rose}" StrokeThickness="9"
+              Data="M1016,296 C1150,315 1156,213 1090,179"/>
+        <Path Fill="{StaticResource Rose}" Data="M1051,164 Q1083,161 1112,162 L1094,179 L1092,204 Q1074,181 1051,164Z"/>
+        <TextBlock Style="{StaticResource Title}" Canvas.Left="225" Canvas.Top="190" Foreground="#0C080D" Text="乖乖女学坏记"/>
+        <TextBlock Style="{StaticResource Title}" Canvas.Left="222" Canvas.Top="184" Foreground="#9F215D" Text="乖乖女学坏记"/>
+        <TextBlock Style="{StaticResource Title}" Canvas.Left="220" Canvas.Top="176" Foreground="{StaticResource Pink}" Text="乖乖女"/>
+        <TextBlock Style="{StaticResource Title}" Canvas.Left="640" Canvas.Top="176" Foreground="White" Text="学坏记"/>
+        <TextBlock Canvas.Left="849" Canvas.Top="339" Width="206" FontFamily="Segoe Print" FontWeight="Bold"
+                   FontSize="31" Text="by Eva Kiss"/>
+        <Path Fill="{StaticResource Rose}" Data="M883,395 Q965,378 1037,392 Q936,390 886,401Z"/>
+    </Canvas>
+    <TextBlock Canvas.Top="502" FontWeight="Bold" FontSize="26" Text="正在加载"/>
+    <Ellipse Canvas.Left="617" Canvas.Top="555" Width="9" Height="9" Fill="#FF4C9F"/>
+    <Ellipse Canvas.Left="636" Canvas.Top="555" Width="9" Height="9" Fill="#FF89BD"/>
+    <Ellipse Canvas.Left="655" Canvas.Top="555" Width="9" Height="9" Fill="#FFE3F2"/>
+    <TextBlock Canvas.Top="637" FontSize="17" Foreground="#DDC5CF" Text="欢迎在 Patreon 支持本作"/>
+    <TextBlock Canvas.Top="663" FontFamily="Segoe UI" FontWeight="Bold" FontSize="19"
+               Foreground="{StaticResource Pink}" Text="www.patreon.com/EvaKiss"/>
+</Canvas>

@@ -1,0 +1,21 @@
+乖乖女学坏记｜Good Girl Gone Bad 1.2 简体中文补丁
+
+适用于 Windows 版 Good Girl Gone Bad 1.2（目录名 Good_Girl_Gone_Bad-12），含贾丝敏 DLC。
+
+安装
+1. 退出游戏，解压补丁。找到原版 GoodGirlGoneBad.exe 所在的文件夹。
+2. 先将原版 game\presplash.png 复制到游戏目录外备份，再合并压缩包中的 game 文件夹。
+   如需保留原启动画面，只复制 game\gggb_zh 即可。
+3. 双击 GoodGirlGoneBad.exe。主菜单显示“开始游戏”“读取存档”即安装成功，无需切换语言或安装字体。
+
+可以直接读取 1.2 的英文存档。旧存档缩略图保留保存时的画面，重新存档后才会更新。
+如果菜单仍是英文，请检查补丁路径是 game\gggb_zh\gggb.rpy，不能多套一层 game。
+
+卸载
+退出游戏，把整个 game\gggb_zh 文件夹移出游戏目录，包括自动生成的 .rpyc 文件。
+如果替换过启动画面，请将备份的 presplash.png 复制回 game。
+不要移除 game、saves 或原版 .rpa 文件。
+
+补丁包含剧情、选项、菜单、手机与电脑消息、刊物和片尾等中文内容。
+原作：Eva Kiss。中文字体：Noto Sans SC（SIL OFL 1.1，见 game\gggb_zh\OFL.txt）。
+汉化项目：MysaDC，MITNC-1.0（见 LICENSE）。原作及第三方素材不在此许可范围内。

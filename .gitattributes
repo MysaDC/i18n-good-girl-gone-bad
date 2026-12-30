@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+*.py text diff=python
+*.ps1 text eol=crlf
+*.json text
