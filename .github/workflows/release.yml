@@ -1,0 +1,64 @@
+name: 发布简中补丁
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 构建并校验补丁
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          set -euo pipefail
+          mkdir dist
+          python localization/build.py
+          mv .local/GoodGirlGoneBad-1.2-zh_CN.zip dist/
+          python - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile("dist/GoodGirlGoneBad-1.2-zh_CN.zip") as patch:
+              required = {"game/gggb_zh/" + f for f in (
+                  "story.json", "print.json", "interface.json", "NotoSansSC-Regular.ttf",
+                  "OFL.txt", "gggb.rpy", "interface.rpy", "print.rpy")}
+              required.update({"LICENSE", "使用说明.txt", "game/presplash.png"})
+              assert set(patch.namelist()) == required
+              assert all(i.file_size for i in patch.infolist())
+              assert patch.testzip() is None
+          PY
+
+      - name: 上传并校验 Release 附件
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="zh-CN-$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
+          cd dist
+          sha256sum *.zip > SHA256SUMS.txt
+          cat > notes.md <<'NOTES'
+          适用于 Windows 版 Good Girl Gone Bad 1.2，含贾丝敏 DLC 汉化。请自备原作。
+
+          下载 **GoodGirlGoneBad-1.2-zh_CN.zip**。退出游戏并备份存档和 `game/presplash.png`，将压缩包里的 `game` 合并到 `GoodGirlGoneBad.exe` 所在目录。要保留原启动画面，只复制 `game/gggb_zh`。
+
+          卸载时移走 `game/gggb_zh` 并还原启动图。请保留原版 .rpa 文件和存档。
+          NOTES
+          gh release create "$tag" *.zip SHA256SUMS.txt --draft --target "$GITHUB_SHA" \
+            --title "Good Girl Gone Bad 1.2 简中补丁 · r${GITHUB_RUN_NUMBER}" --notes-file notes.md
+          gh release download "$tag" --dir verify
+          cmp SHA256SUMS.txt verify/SHA256SUMS.txt
+          (cd verify && sha256sum -c SHA256SUMS.txt)
+          gh release edit "$tag" --draft=false --latest
